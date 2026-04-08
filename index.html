@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JobBoard Platform</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+/* Animated Gradient Background */
+body{
+  min-height:100vh;
+  background:linear-gradient(-45deg,#ff2f7b,#8a2be2,#5f2c82,#ff5f9e);
+  background-size:400% 400%;
+  animation:bgMove 12s ease infinite;
+  color:#fff;
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* NAVBAR */
+header{
+  padding:20px 60px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:22px;
+  align-items:center;
+}
+nav li{
+  cursor:pointer;
+  font-size:14px;
+  opacity:.95;
+}
+.post-job{
+  background:rgba(255,255,255,.2);
+  padding:10px 20px;
+  border-radius:25px;
+  backdrop-filter:blur(8px);
+}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:70px 20px 50px;
+}
+.hero h1{
+  font-size:40px;
+  font-weight:600;
+}
+.hero p{
+  margin-top:10px;
+  opacity:.9;
+}
+
+/* SEARCH */
+.search-box{
+  margin:40px auto 18px;
+  width:65%;
+  background:#fff;
+  border-radius:50px;
+  padding:8px 12px;
+  display:flex;
+  align-items:center;
+  box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+.search-box input{
+  flex:1;
+  border:none;
+  outline:none;
+  padding:14px 20px;
+  font-size:15px;
+}
+.search-btn{
+  width:52px;
+  height:52px;
+  border:none;
+  border-radius:50%;
+  background:linear-gradient(135deg,#6a4cff,#8f6bff);
+  color:#fff;
+  font-size:18px;
+  cursor:pointer;
+  box-shadow:0 0 0 rgba(106,76,255,.6);
+  transition:.3s;
+}
+.search-btn:hover{
+  box-shadow:0 0 18px rgba(106,76,255,.8);
+}
+
+/* CATEGORY BUTTON */
+.category-btn{
+  margin-top:10px;
+  padding:10px 26px;
+  border-radius:30px;
+  background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.5);
+  color:#fff;
+  cursor:pointer;
+  backdrop-filter:blur(6px);
+  transition:.3s;
+}
+.category-btn:hover{
+  background:rgba(255,255,255,.25);
+}
+
+
+/* REMOVE EXTRA SPACE */
+footer-space{
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>JobBoard Platform</h2>
+  <nav>
+    <ul>
+      <li onclick="go('index.html')">Home</li>
+      <li onclick="go('dashboard.html')">Employers</li>
+      <li onclick="go('dashboard.html')">Candidates</li>
+      <li onclick="go('jobs.html')">Jobs</li>
+      <li onclick="go('pages.html')">Pages</li>
+      <li class="post-job" onclick="go('employer.html')">+ Post Job</li>
+      <li onclick="go('login.html')">Login</li>
+      <li onclick="go('signup.html')">Sign Up</li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>The Easiest Way to Get Your New Job</h1>
+  <p>Find Jobs, Employment & Career Opportunities</p>
+
+  <div class="search-box">
+    <input id="job" placeholder="Job title or company name">
+    <button class="search-btn" onclick="search()">🔍</button>
+  </div>
+
+  <button class="category-btn" onclick="go('jobs.html?category=IT')">
+    Browse job offers by Category
+  </button>
+
+<button class="category-btn admin-btn" onclick="go('admindashboard.html')">
+  🧭 Open Admin Panel
+</button>
+
+</section>
+
+<script>
+function go(p){window.location.href=p;}
+function search(){
+  const job=document.getElementById("job").value;
+  window.location.href=`jobs.html?job=${job}`;
+}
+</script>
+
+</body>
+</html>

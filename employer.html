@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Employer Dashboard | JobBoard Platform</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+/* BACKGROUND – SAME AS HOME */
+body{
+  min-height:100vh;
+  background:linear-gradient(-45deg,#ff2f7b,#8a2be2,#5f2c82,#ff5f9e);
+  background-size:400% 400%;
+  animation:bgMove 14s ease infinite;
+  color:#fff;
+  padding:30px;
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* HEADER */
+.header{
+  margin-bottom:30px;
+}
+.header h2{
+  font-weight:600;
+}
+
+/* DASHBOARD GRID */
+.dashboard{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,.18);
+  backdrop-filter:blur(14px);
+  border-radius:18px;
+  padding:25px;
+  box-shadow:0 25px 45px rgba(0,0,0,.3);
+}
+
+.card h3{
+  margin-bottom:12px;
+}
+
+/* FORM ELEMENTS */
+input, textarea, select{
+  width:100%;
+  padding:12px;
+  margin-bottom:12px;
+  border-radius:10px;
+  border:none;
+  outline:none;
+}
+
+textarea{
+  resize:none;
+  height:90px;
+}
+
+/* BUTTON */
+button{
+  width:100%;
+  padding:13px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(135deg,#6a4cff,#8f6bff);
+  color:#fff;
+  cursor:pointer;
+  transition:.3s;
+}
+button:hover{
+  box-shadow:0 10px 25px rgba(106,76,255,.6);
+}
+
+/* JOB CARD */
+.job{
+  background:rgba(255,255,255,.15);
+  padding:14px;
+  border-radius:12px;
+  margin-bottom:12px;
+  font-size:13px;
+}
+.job b{
+  font-size:14px;
+}
+.status{
+  font-size:12px;
+  color:#FFD700;
+}
+.success{
+  display:none;
+  text-align:center;
+  margin-top:10px;
+  color:#7CFF7C;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h2>Employer Dashboard</h2>
+</div>
+
+<div class="dashboard">
+
+  <!-- POST JOB -->
+  <div class="card">
+    <h3>Post a New Job</h3>
+
+    <!-- Job Title (input + example options) -->
+    <input id="title" list="jobTitles" placeholder="Job Title">
+    <datalist id="jobTitles">
+      <option value="Frontend Developer">
+      <option value="Backend Developer">
+      <option value="Full Stack Developer">
+      <option value="UI/UX Designer">
+      <option value="Data Analyst">
+      <option value="HR Executive">
+    </datalist>
+
+    <!-- Description -->
+    <textarea id="desc" placeholder="Job Description"></textarea>
+
+    <!-- Requirements -->
+    <textarea id="req" placeholder="Requirements"></textarea>
+
+    <!-- Salary (input + example ranges) -->
+    <input id="salary" list="salaryRanges" placeholder="Salary (e.g. 2 LPA - 4 LPA)">
+    <datalist id="salaryRanges">
+      <option value="2 LPA - 4 LPA">
+      <option value="4 LPA - 6 LPA">
+      <option value="6 LPA - 8 LPA">
+      <option value="8 LPA - 10 LPA">
+      <option value="10 LPA - 15 LPA">
+    </datalist>
+
+    <!-- Location (input + example options) -->
+    <input id="location" list="locations" placeholder="Location">
+    <datalist id="locations">
+      <option value="Delhi">
+      <option value="Mumbai">
+      <option value="Bangalore">
+      <option value="Pune">
+      <option value="Remote">
+    </datalist>
+
+    <!-- Experience -->
+    <select id="exp">
+      <option value="">Experience Level</option>
+      <option>Fresher</option>
+      <option>Mid-Level</option>
+      <option>Senior</option>
+    </select>
+
+    <!-- Job Type -->
+    <select id="type">
+      <option value="">Job Type</option>
+      <option>Full-Time</option>
+      <option>Part-Time</option>
+      <option>Internship</option>
+    </select>
+
+    <button onclick="postJob()">Post Job</button>
+
+    <div class="success" id="success">
+      ✅ Job submitted for admin review
+    </div>
+  </div>
+
+  <!-- POSTED JOBS -->
+  <div class="card">
+    <h3>Your Posted Jobs</h3>
+    <div id="jobsList"></div>
+  </div>
+
+</div>
+
+<script>
+/* JOB STORAGE (FRONTEND DEMO) */
+const Jobs = [];
+
+/* SAFE VALUE HANDLER */
+function safe(val){
+  return val && val.trim() !== "" ? val : "Not specified";
+}
+
+/* POST JOB */
+function postJob(){
+  const job = {
+    title: safe(title.value),
+    description: safe(desc.value),
+    requirements: safe(req.value),
+    salary: safe(salary.value),
+    location: safe(location.value),
+    experience: safe(exp.value),
+    type: safe(type.value),
+    status: "Pending Admin Review"
+  };
+
+  jobs.push(job);
+  renderJobs();
+
+  document.getElementById("success").style.display = "block";
+  setTimeout(()=>{
+    document.getElementById("success").style.display = "none";
+  },2000);
+
+  document.querySelectorAll("input,textarea,select").forEach(i=>i.value="");
+}
+
+/* SHOW POSTED JOBS */
+function renderJobs(){
+  const box = document.getElementById("jobsList");
+  box.innerHTML = "";
+
+  jobs.forEach(j=>{
+    box.innerHTML += `
+      <div class="job">
+        <b>${j.title}</b><br>
+        📍 ${j.location} | 💰 ${j.salary}<br>
+        🎓 ${j.experience} | 🕒 ${j.type}<br>
+        📝 ${j.description}<br>
+        <span class="status">${j.status}</span>
+      </div>
+    `;
+  });
+}
+
+/* LOAD JOBS FROM STORAGE */
+let jobs = JSON.parse(localStorage.getItem("jobs")) || [];
+
+/* SAFE VALUE */
+function safe(val){
+  return val && val.trim() !== "" ? val : "Not specified";
+}
+
+/* POST JOB */
+function postJob(){
+  const job = {
+    id: Date.now(),
+    title: safe(title.value),
+    description: safe(desc.value),
+    requirements: safe(req.value),
+    salary: safe(salary.value),
+    location: safe(location.value),
+    experience: safe(exp.value),
+    type: safe(type.value),
+    status: "Pending Admin Review"
+  };
+
+  jobs.push(job);
+
+  // SAVE FOR ADMIN PANEL
+  localStorage.setItem("jobs", JSON.stringify(jobs));
+
+  renderJobs();
+
+  document.getElementById("success").style.display = "block";
+  setTimeout(()=>{
+    document.getElementById("success").style.display = "none";
+  },2000);
+
+  document.querySelectorAll("input,textarea,select").forEach(i=>i.value="");
+}
+
+/* SHOW EMPLOYER JOBS */
+function renderJobs(){
+  const box = document.getElementById("jobsList");
+  box.innerHTML = "";
+
+  jobs.forEach(j=>{
+    box.innerHTML += `
+      <div class="job">
+        <b>${j.title}</b><br>
+        📍 ${j.location} | 💰 ${j.salary}<br>
+        🎓 ${j.experience} | 🕒 ${j.type}<br>
+        📝 ${j.description}<br>
+        <span class="status">${j.status}</span>
+      </div>
+    `;
+  });
+}
+
+renderJobs();
+</script>
+
+
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/employer.js"></script>
+
+
+</body>
+</html>

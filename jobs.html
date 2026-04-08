@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Jobs | JobBoard Platform</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins}
+
+/* BACKGROUND */
+body{
+  min-height:100vh;
+  background:linear-gradient(-45deg,#ff2f7b,#8a2be2,#5f2c82,#ff5f9e);
+  background-size:400% 400%;
+  animation:bgMove 14s ease infinite;
+  color:#fff;
+  padding:30px;
+}
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* JOB GRID */
+.jobs{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:22px;
+  margin-top:20px;
+}
+
+/* JOB CARD */
+.job{
+  background:rgba(255,255,255,.18);
+  backdrop-filter:blur(14px);
+  padding:22px;
+  border-radius:18px;
+  box-shadow:0 25px 45px rgba(0,0,0,.3);
+  transition:.3s;
+}
+.job:hover{transform:translateY(-6px)}
+
+.job h3{font-size:18px;margin-bottom:6px}
+.job p{font-size:13px;opacity:.9;margin-bottom:4px}
+
+.tags span{
+  display:inline-block;
+  margin:6px 6px 0 0;
+  padding:5px 12px;
+  border-radius:20px;
+  font-size:11px;
+  background:rgba(255,255,255,.25);
+}
+
+.apply-btn{
+  margin-top:14px;
+  width:100%;
+  padding:11px;
+  border:none;
+  border-radius:25px;
+  background:linear-gradient(135deg,#6a4cff,#8f6bff);
+  color:#fff;
+  cursor:pointer;
+}
+
+/* MODAL */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+}
+
+.modal-content{
+  width:520px;
+  background:#fff;
+  color:#000;
+  padding:25px;
+  border-radius:16px;
+  max-height:90vh;
+  overflow-y:auto;
+}
+
+.modal-content h3{text-align:center;margin-bottom:10px}
+.modal-content h4{margin:15px 0 6px;color:#6a4cff;font-size:14px}
+.modal-content b{display:block;margin-top:10px;font-size:13px}
+
+.modal-content input,
+.modal-content textarea,
+.modal-content select{
+  width:100%;
+  padding:10px;
+  margin-bottom:10px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+.modal-content textarea{resize:none;height:70px}
+
+.modal-content button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:25px;
+  background:#6a4cff;
+  color:#fff;
+  cursor:pointer;
+}
+
+.close{
+  float:right;
+  cursor:pointer;
+  font-size:18px;
+}
+
+.success{
+  display:none;
+  text-align:center;
+  margin-top:10px;
+  color:green;
+  font-weight:600;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Available Jobs</h2>
+
+<div class="jobs" id="jobs"></div>
+
+<!-- APPLY MODAL -->
+<div class="modal" id="applyModal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">✖</span>
+    <h3>Apply for Job</h3>
+
+    <form onsubmit="submitApplication(event)">
+      <h4>Personal Details</h4>
+      <input required placeholder="First Name">
+      <input required placeholder="Last Name">
+      <input required type="email" placeholder="Email">
+      <input required placeholder="Phone Number">
+
+      <h4>Education</h4>
+      <b>10th Standard</b>
+      <input placeholder="School Name">
+      <input placeholder="Board">
+      <input placeholder="Percentage">
+
+      <b>12th Standard</b>
+      <input placeholder="School Name">
+      <input placeholder="Board">
+      <input placeholder="Stream">
+      <input placeholder="Percentage">
+
+      <b>Graduation</b>
+      <input placeholder="College / University Name">
+      <input placeholder="Course">
+      <input placeholder="Start Year">
+      <input placeholder="End Year">
+      <input placeholder="CGPA">
+
+      <b>Post Graduation</b>
+      <input placeholder="College / University Name">
+      <input placeholder="Course">
+      <input placeholder="Start Year">
+      <input placeholder="End Year">
+      <input placeholder="CGPA">
+
+      <h4>Experience</h4>
+      <input placeholder="Company Name">
+      <input placeholder="Field / Role">
+      <select>
+        <option>Internship</option>
+        <option>Part-Time</option>
+        <option>Full-Time</option>
+      </select>
+      <input placeholder="Start Month & Year">
+      <input placeholder="End Month & Year">
+
+      <h4>Certificates</h4>
+      <input placeholder="Certificate Name">
+
+      <h4>Address</h4>
+      <input placeholder="Country">
+      <input placeholder="State">
+      <input placeholder="City">
+      <textarea placeholder="Full Address"></textarea>
+
+      <h4>Resume</h4>
+      <input type="file">
+
+      <button type="submit">Submit Application</button>
+
+      <div class="success" id="successMsg">
+        🎉 Application Submitted Successfully
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+/* JOB DATA */
+const jobsData = Array.from({length:20},(_,i)=>({
+  title:["Frontend Dev","Backend Dev","UI/UX Designer","Data Analyst","HR Manager"][i%5],
+  company:["TechNova","CodeLabs","InnoSoft","PixelWorks","CloudEdge"][i%5],
+  salary:`₹${(i%8)+4} LPA`,
+  exp:`${(i%4)+1} yrs`,
+  location:["Delhi","Mumbai","Bangalore","Remote","Pune"][i%5],
+  type:i%2?"Full-time":"Part-time"
+}));
+
+const jobsBox=document.getElementById("jobs");
+
+jobsData.forEach(j=>{
+  jobsBox.innerHTML+=`
+    <div class="job">
+      <h3>${j.title}</h3>
+      <p><b>${j.company}</b> • ${j.location}</p>
+      <p>Salary: ${j.salary}</p>
+      <p>Experience: ${j.exp}</p>
+      <div class="tags">
+        <span>${j.type}</span>
+        <span>${j.location}</span>
+      </div>
+      <button class="apply-btn" onclick="openModal()">Apply Now</button>
+    </div>
+  `;
+});
+
+/* MODAL FUNCTIONS */
+function openModal(){
+  document.getElementById("applyModal").style.display="flex";
+}
+function closeModal(){
+  document.getElementById("applyModal").style.display="none";
+}
+
+/* SUBMIT */
+function submitApplication(e){
+  e.preventDefault();
+  document.getElementById("successMsg").style.display="block";
+  setTimeout(()=>{
+    document.getElementById("successMsg").style.display="none";
+    closeModal();
+  },2000);
+}
+
+
+
+</script>
+
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/jobs.js"></script>
+
+</body>
+</html>

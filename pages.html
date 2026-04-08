@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pages | JobBoard Platform</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+/* SAME BACKGROUND AS HOME */
+body{
+  min-height:100vh;
+  background:linear-gradient(-45deg,#ff2f7b,#8a2be2,#5f2c82,#ff5f9e);
+  background-size:400% 400%;
+  animation:bgMove 14s ease infinite;
+  color:#fff;
+  padding:30px;
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* HEADER */
+.header{
+  margin-bottom:35px;
+}
+.header h2{
+  font-weight:600;
+}
+
+/* CONTENT GRID */
+.container{
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  gap:30px;
+}
+
+/* GLASS CARD */
+.card{
+  background:rgba(255,255,255,.18);
+  backdrop-filter:blur(14px);
+  border-radius:20px;
+  padding:28px;
+  box-shadow:0 25px 45px rgba(0,0,0,.3);
+  animation:fadeUp .8s ease;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.card h3{
+  margin-bottom:12px;
+  font-weight:600;
+}
+
+.card p{
+  font-size:14px;
+  line-height:1.7;
+  opacity:.95;
+}
+
+/* LIST */
+.card ul{
+  margin-top:10px;
+  padding-left:20px;
+}
+.card ul li{
+  font-size:14px;
+  margin-bottom:6px;
+}
+
+/* CONTACT */
+.contact-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+}
+.contact-box{
+  background:rgba(255,255,255,.15);
+  padding:15px;
+  border-radius:14px;
+  font-size:14px;
+}
+
+/* FOOTER */
+.footer{
+  text-align:center;
+  margin-top:40px;
+  font-size:13px;
+  opacity:.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h2>JobBoard Platform</h2>
+</div>
+
+<div class="container">
+
+  <!-- ABOUT -->
+  <div class="card">
+    <h3>About Us</h3>
+    <p>
+      JobBoard Platform is a modern recruitment solution designed to connect
+      talented professionals with trusted employers. Our mission is to simplify
+      the hiring process by providing a transparent, efficient, and user-friendly
+      job discovery experience for candidates and a powerful hiring dashboard for employers.
+    </p>
+  </div>
+
+  <!-- WHY US -->
+  <div class="card">
+    <h3>Why Choose JobBoard Platform?</h3>
+    <ul>
+      <li>Easy job search with real-time opportunities</li>
+      <li>Employer-verified job listings</li>
+      <li>Secure application process</li>
+      <li>User-friendly dashboards for candidates and employers</li>
+      <li>Modern design with smooth experience</li>
+    </ul>
+  </div>
+
+  <!-- FAQ -->
+  <div class="card">
+    <h3>Frequently Asked Questions</h3>
+    <p><b>How do I apply for a job?</b><br>
+    Browse available jobs, click “Apply Now”, fill out the application form, and submit.</p>
+
+    <p><b>Is JobBoard Platform free?</b><br>
+    Yes, job seekers can apply for jobs completely free of cost.</p>
+
+    <p><b>How can employers post jobs?</b><br>
+    Employers can post jobs using the Employer Dashboard. All jobs are reviewed before going live.</p>
+  </div>
+
+  <!-- TERMS -->
+  <div class="card">
+    <h3>Terms & Conditions</h3>
+    <p>
+      By using JobBoard Platform, you agree to provide accurate information and
+      comply with our policies. We reserve the right to remove content that
+      violates our guidelines or applicable laws.
+    </p>
+  </div>
+
+  <!-- PRIVACY -->
+  <div class="card">
+    <h3>Privacy Policy</h3>
+    <p>
+      We value your privacy. Your personal data is securely stored and used only
+      for job application and recruitment purposes. We never share user data
+      without consent.
+    </p>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="card">
+    <h3>Contact Us</h3>
+    <div class="contact-grid">
+      <div class="contact-box">📧 support@jobboardplatform.com</div>
+      <div class="contact-box">📞 +91 98765 43210</div>
+      <div class="contact-box">📍 India</div>
+      <div class="contact-box">🕒 Mon – Fri, 9 AM – 6 PM</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  © 2025 JobBoard Platform. All rights reserved.
+</div>
+
+</body>
+</html>

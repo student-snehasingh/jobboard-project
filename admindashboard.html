@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Panel & System Monitoring | JobBoard Platform</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins}
+
+/* THEME SAME AS HOME */
+body{
+  min-height:100vh;
+  background:linear-gradient(-45deg,#ff2f7b,#8a2be2,#5f2c82,#ff5f9e);
+  background-size:400% 400%;
+  animation:bgMove 14s ease infinite;
+  color:#fff;
+  padding:30px;
+}
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* HEADER */
+.header{margin-bottom:30px}
+.header h2{font-weight:600}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:20px;
+}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,.18);
+  backdrop-filter:blur(14px);
+  border-radius:18px;
+  padding:22px;
+  box-shadow:0 25px 45px rgba(0,0,0,.3);
+}
+
+/* STATS */
+.stat{font-size:28px;font-weight:600}
+.growth{font-size:13px;margin-top:5px}
+.up{color:#7CFF7C}
+.down{color:#FF8A8A}
+
+/* MANAGE JOBS GRID */
+.jobs-header,
+.job-row{
+  display:grid;
+  grid-template-columns: 2fr 2fr 1.5fr 2fr;
+  align-items:center;
+  padding:10px 0;
+  font-size:14px;
+}
+
+.jobs-header{
+  font-weight:600;
+  opacity:.9;
+  border-bottom:1px solid rgba(255,255,255,.35);
+  margin-bottom:6px;
+}
+
+.job-row{
+  border-bottom:1px solid rgba(255,255,255,.15);
+}
+
+/* STATUS BADGE */
+.badge{
+  padding:4px 12px;
+  border-radius:20px;
+  font-size:12px;
+}
+.pending{background:#FFC107;color:#000}
+.approved{background:#4CAF50;color:#fff}
+
+/* BUTTONS */
+.btn{
+  padding:6px 12px;
+  border:none;
+  border-radius:14px;
+  font-size:12px;
+  cursor:pointer;
+}
+.approveBtn{background:#4CAF50;color:#fff}
+.removeBtn{background:#f44336;color:#fff}
+.moreBtn{
+  margin-top:12px;
+  background:rgba(255,255,255,.25);
+  color:#fff;
+}
+
+.job-actions{
+  display:flex;
+  gap:8px;
+}
+
+/* CHART */
+.chart{
+  height:140px;
+  background:rgba(255,255,255,.15);
+  border-radius:14px;
+  display:flex;
+  align-items:flex-end;
+  gap:8px;
+  padding:12px;
+}
+.bar{
+  width:18%;
+  background:#6a4cff;
+  border-radius:6px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h2>🧭 Admin Panel & System Monitoring</h2>
+</div>
+
+<!-- OVERVIEW -->
+<div class="grid">
+  <div class="card">
+    <h3>Total Users</h3>
+    <div class="stat">12.4K</div>
+    <div class="growth up">▲ 8.2% this month</div>
+  </div>
+  <div class="card">
+    <h3>Total Jobs</h3>
+    <div class="stat">860+</div>
+    <div class="growth up">▲ 5.6% this week</div>
+  </div>
+  <div class="card">
+    <h3>Active Applications</h3>
+    <div class="stat">92%</div>
+    <div class="growth down">▼ 1.4% today</div>
+  </div>
+</div>
+
+<br>
+
+<!-- MANAGE JOBS -->
+<div class="card">
+  <h3>Manage Jobs</h3>
+
+  <div class="jobs-header">
+    <span>Job</span>
+    <span>Company</span>
+    <span>Status</span>
+    <span>Action</span>
+  </div>
+
+  <div id="jobsList"></div>
+
+  <button class="btn moreBtn" onclick="showMore()">Show More</button>
+</div>
+
+<br>
+
+<!-- ANALYTICS -->
+<div class="grid">
+  <div class="card">
+    <h3>Most Applied Jobs</h3>
+    <p>Frontend Developer, Backend Developer</p>
+  </div>
+  <div class="card">
+    <h3>Top Employers</h3>
+    <p>TechNova, CloudEdge, PixelWorks</p>
+  </div>
+  <div class="card">
+    <h3>Daily / Weekly Activity</h3>
+    <div class="chart">
+      <div class="bar" style="height:70%"></div>
+      <div class="bar" style="height:85%"></div>
+      <div class="bar" style="height:50%"></div>
+      <div class="bar" style="height:90%"></div>
+      <div class="bar" style="height:60%"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+let jobs = [
+  {title:"Backend Developer", company:"CloudEdge", approved:true},
+  {title:"UI/UX Designer", company:"PixelWorks", approved:true},
+  {title:"Data Analyst", company:"DataEdge", approved:true},
+  {title:"HR Manager", company:"PeopleFirst", approved:true},
+  {title:"Frontend Developer", company:"TechNova", approved:false},
+  {title:"QA Engineer", company:"Testify", approved:false}
+];
+
+let visible = 4;
+
+function renderJobs(){
+  const list = document.getElementById("jobsList");
+  list.innerHTML = "";
+
+  jobs.slice(0,visible).forEach((j,i)=>{
+    list.innerHTML += `
+      <div class="job-row">
+        <span>${j.title}</span>
+        <span>${j.company}</span>
+        <span>
+          <span class="badge ${j.approved?"approved":"pending"}">
+            ${j.approved?"Approved":"Pending"}
+          </span>
+        </span>
+        <span class="job-actions">
+          ${
+            j.approved
+            ? `<span style="opacity:.6">—</span>`
+            : `<button class="btn approveBtn" onclick="approveJob(${i})">Approve</button>
+               <button class="btn removeBtn" onclick="removeJob(${i})">Remove</button>`
+          }
+        </span>
+      </div>
+    `;
+  });
+}
+
+function approveJob(i){
+  jobs[i].approved = true;
+  renderJobs();
+}
+
+function removeJob(i){
+  jobs.splice(i,1);
+  renderJobs();
+}
+
+function showMore(){
+  visible += 2;
+  renderJobs();
+}
+
+renderJobs();
+</script>
+
+<div id="usersContainer"></div>
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/adminDashboard.js"></script>
+
+
+</body>
+</html>
